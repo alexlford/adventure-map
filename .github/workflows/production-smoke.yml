@@ -4,13 +4,23 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '23 13 * * *'
+  # Also check straight after each Pages deployment, so a bad release is noticed at once.
+  workflow_run:
+    workflows: ['pages build and deployment']
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
 
+concurrency:
+  group: production-smoke
+  cancel-in-progress: false
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -18,5 +28,23 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - name: Check production routes
+          cache: npm
+      - name: Check DNS, certificates, routes, assets and deployed version
+        env:
+          # Pages and raw.githubusercontent.com cache for up to 10 minutes after a deployment.
+          FRESHNESS_WAIT_SECONDS: '660'
         run: node scripts/check-production.mjs
+      - name: Install browser
+        if: ${{ !cancelled() }}
+        run: npm ci --ignore-scripts && npx playwright install --with-deps chromium
+      - name: Check interactive maps
+        if: ${{ !cancelled() }}
+        run: node scripts/check-production-maps.mjs
+      - name: Warn before GitHub pauses this schedule
+        if: ${{ !cancelled() }}
+        run: |
+          DAYS=$(( ( $(date +%s) - $(git log -1 --format=%ct) ) / 86400 ))
+          echo "Last commit on main: $DAYS days ago. GitHub pauses schedules in public repositories after 60 days without activity." | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$DAYS" -ge 45 ]; then
+            echo "::warning title=Daily check will pause soon::No commits for $DAYS days. If it pauses, run: gh workflow enable production-smoke.yml -R $GITHUB_REPOSITORY"
+          fi

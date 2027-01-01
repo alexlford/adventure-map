@@ -50,6 +50,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   materialize:
@@ -102,6 +103,7 @@ jobs:
       - name: Audit Strava route coverage
         run: node scripts/audit-strava-route-coverage.mjs
       - name: Commit generated publication artifacts
+        id: publish
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
@@ -134,6 +136,7 @@ jobs:
 
             git commit -m "Materialize static Adventures publication"
             if git push origin "HEAD:$BRANCH"; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
 
@@ -142,3 +145,14 @@ jobs:
 
           echo "Unable to materialize publication artifacts after 3 attempts."
           exit 1
+      # GitHub holds pull_request runs for commits pushed with GITHUB_TOKEN, and they end as
+      # failures with no jobs. Dispatch the same checks so the generated commit is really tested.
+      - name: Validate the generated commit
+        if: steps.publish.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          for workflow in validate-data validate-accessibility validate-map-data validate-public-routes validate-route-detail-addressability; do
+            gh workflow run "$workflow.yml" --ref "$BRANCH"
+          done
