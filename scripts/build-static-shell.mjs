@@ -6,7 +6,7 @@ const primaryRoutes = navRoutes('primary');
 const activityRoutes = navRoutes('activity');
 const timelineRoute = siteRoutes.find(route => route.key === 'timeline');
 const activityKeys = new Set(activityRoutes.map(route => route.activeKey || route.key));
-const defaultDescription = 'Alex Ford Adventures: races, mountains, alpine skiing, Nordic skiing, biking and the stories behind them.';
+const defaultDescription = 'Adventure Passport: races, mountains, alpine skiing, Nordic skiing, biking and the stories behind them.';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
@@ -59,7 +59,7 @@ function metaContent(html, attribute, value) {
 }
 
 function ensureMetadata(html, canonical) {
-  const title = decode(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || 'Alex Ford Adventures');
+  const title = decode(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || 'Adventure Passport');
   const description = metaContent(html, 'name', 'description') || defaultDescription;
   let out = html;
   const remove = [
@@ -78,7 +78,7 @@ function ensureMetadata(html, canonical) {
   const metadata = [
     `<link rel="canonical" href="${esc(canonical)}">`,
     `<meta name="description" content="${esc(description)}">`,
-    '<meta property="og:site_name" content="Alex Ford Adventures">',
+    '<meta property="og:site_name" content="Adventure Passport">',
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(description)}">`,
     '<meta property="og:type" content="website">',

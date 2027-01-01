@@ -5,7 +5,7 @@
   const group=a=>a.discipline==='ski-objective'||a.discipline==='nordic'?'ski':a.discipline==='mountain-loop'?'mountain':'challenge';
   const metric=a=>a.distanceMi?`${a.distanceMi} mi`:a.runs?`${a.runs} runs`:a.distance||type(a);
   const dateLine=a=>`${A.formatDate(a.date)}${a.endDate?` – ${A.formatDate(a.endDate)}`:''}`;
-  const fallbackDek=a=>{const place=a.location||a.region||'';const companions=(Array.isArray(a.companions)?a.companions:[]).map(x=>x?.name).filter(Boolean);const withLine=companions.length?` with ${companions.join(companions.length===2?' and ':', ')}`:'';return place?`A memorable ${type(a).toLowerCase()}${withLine} in ${place}.`:`A memorable chapter from Alex Ford Adventures.`;};
+  const fallbackDek=a=>{const place=a.location||a.region||'';const companions=(Array.isArray(a.companions)?a.companions:[]).map(x=>x?.name).filter(Boolean);const withLine=companions.length?` with ${companions.join(companions.length===2?' and ':', ')}`:'';return place?`A memorable ${type(a).toLowerCase()}${withLine} in ${place}.`:`A memorable chapter from the Adventure Passport.`;};
   let introductions={},imageDimensions={};
   const dek=a=>a.memorySummary||a.storyBody||introductions[a.id]?.summary||fallbackDek(a);
   const loadIntroductions=async()=>{try{const response=await fetch('data/story-introductions.json',{cache:'no-cache'});if(!response.ok)return{};const payload=await response.json();return payload?.records&&typeof payload.records==='object'?payload.records:{};}catch{return{}}};

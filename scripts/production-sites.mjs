@@ -8,7 +8,7 @@ export const sites = [
   {
     origin: adventures,
     pages: [
-      { ...section('/', 'Alex Ford Adventures', 'reminisce'), source: raw('adventure-map', 'index.html') },
+      { ...section('/', 'Adventure Passport', 'reminisce'), source: raw('adventure-map', 'index.html') },
       section('/explore', 'Explore', 'Choose a chapter'),
       section('/map', 'Adventure Map', 'id="map"'),
       section('/timeline', 'Timeline', 'An outdoor life'),

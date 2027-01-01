@@ -24,7 +24,7 @@ test('representative record clean URL is a real document with static metadata',a
   expect(raw.status()).toBe(200);
   const html=await raw.text();
   expect(html).toContain(`<link rel="canonical" href="https://adventures.alexlford.com${cleanPath}">`);
-  expect(html).toContain(`${record.name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;')} | Alex Ford Adventures`);
+  expect(html).toContain(`${record.name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;')} | Adventure Passport`);
   expect(html).toContain('<base href="/">');
 
   const response=await page.goto(cleanPath,{waitUntil:'domcontentloaded'});
