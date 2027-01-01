@@ -8,7 +8,7 @@
     "activeYearCount": 18,
     "knownDistanceMiles": 771.79,
     "knownDistanceCount": 80,
-    "officialResultCount": 30,
+    "officialResultCount": 35,
     "marathonCount": 10,
     "halfMarathonCount": 13,
     "busiestYear": {
@@ -273,7 +273,7 @@
       "date": "2015-04-25",
       "name": "Illinois Marathon",
       "location": "Champaign-Urbana, Illinois",
-      "time": null,
+      "time": "3:49:35",
       "miles": 26.2
     },
     {
@@ -293,7 +293,7 @@
       "date": "2019-10-19",
       "name": "Kansas City Marathon",
       "location": "Kansas City, Missouri",
-      "time": null,
+      "time": "4:03:48",
       "miles": 26.77
     },
     {
@@ -303,7 +303,7 @@
       "date": "2020-10-07",
       "name": "Chicago Marathon (virtual)",
       "location": "Baltimore, Maryland",
-      "time": null,
+      "time": "5:42:26",
       "miles": 26.22
     },
     {
@@ -323,7 +323,7 @@
       "date": "2024-09-29",
       "name": "Boulderthon",
       "location": "Boulder, Colorado",
-      "time": null,
+      "time": "5:44:08",
       "miles": 26.47
     },
     {
@@ -333,7 +333,7 @@
       "date": "2025-05-04",
       "name": "Flying Pig Marathon",
       "location": "Cincinnati, Ohio",
-      "time": null,
+      "time": "5:06:24",
       "miles": 26.2
     },
     {
