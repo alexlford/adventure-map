@@ -52,3 +52,62 @@
 
   fetch(dataUrl,{cache:'no-cache'}).then(response=>{if(!response.ok)throw new Error(`Race history unavailable (${response.status})`);return response.json()}).then(render).catch(error=>console.error('Race history',error));
 })();
+
+/* Recorded road bests. Use published finish times only, never activity durations. */
+function roadBests(records) {
+  const bands = new Map(['5K', '10K', 'Half marathon', 'Marathon'].map(label => [label, []]));
+  for (const race of records) {
+    if (race.kind !== 'race' || race.participationMode === 'virtual' || /virtual/i.test(race.name)) continue;
+    const label = race.discipline === 'marathon' ? 'Marathon' :
+      race.discipline === 'road' ? race.distance : '';
+    const time = race.officialTime;
+    if (!bands.has(label) || !race.year || !/^(?:\d+:)?[0-5]?\d:[0-5]\d(?:\.\d+)?$/.test(time)) continue;
+    const seconds = time.split(':').reduce((total, value) => total * 60 + Number(value), 0);
+    if (seconds > 0) bands.get(label).push({race, seconds});
+  }
+  return [...bands].filter(([, entries]) => entries.length).map(([label, entries]) => {
+    entries.sort((a,b) => a.seconds - b.seconds);
+    const years = new Map();
+    for (const entry of entries) {
+      const year = Number(entry.race.year);
+      if (!years.has(year)) years.set(year, entry);
+    }
+    return {label, best: entries[0], years: [...years].sort(([a],[b]) => b-a)};
+  });
+}
+
+function showRoadBests(races, href) {
+  const host = document.getElementById('worldMajorsFeature');
+  const esc = window.AdventureSite.esc;
+  const bands = roadBests(races);
+  if (!host || !bands.length || document.getElementById('road-bests')) return;
+  const section = document.createElement('section');
+  section.id = 'road-bests';
+  section.setAttribute('aria-labelledby','road-bests-title');
+  section.innerHTML = `
+    <div class="section-title"><h2 id="road-bests-title">Personal bests</h2>
+    <p>Fastest recorded in-person road finishes. Choose a distance to compare each year’s best with the record. Years without a published time are omitted.</p></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:1rem;align-items:start">
+    ${bands.map(({label,best,years}) => `
+      <details class="card" style="background:#f4f7f3;color:#193a32;padding:1rem;border-radius:16px;font-variant-numeric:tabular-nums">
+        <summary style="cursor:pointer;line-height:1.5"><strong>${label}</strong>
+          <span style="display:block;font-size:1.8rem;font-weight:700">${esc(best.race.officialTime)}</span>
+          ${esc(best.race.name)} · ${best.race.year}
+          <span style="display:block;margin-top:.6rem;font-size:.88rem;text-decoration:underline">Yearly results (${years.length})</span>
+        </summary>
+        ${years.map(([year,{race,seconds}]) => {
+          const gap = 100 * (seconds / best.seconds - 1);
+          return `<div style="border-top:1px solid #acbbb3;padding:.8rem 0">
+            <strong>${year} · ${esc(race.officialTime)}</strong>
+            <div>${gap === 0 ? 'Personal best' : '+' + gap.toFixed(1) + '% time'}</div>
+            <div aria-hidden="true" style="background:#dbe4de;height:5px;margin:.45rem 0">
+              <div style="background:#27654e;height:100%;width:${100*best.seconds/seconds}%"></div>
+            </div>
+            <a style="color:#155647;text-decoration:underline" href="${esc(href(race))}">${esc(race.name)} (${year})</a>
+          </div>`;
+        }).join('')}
+        <small>Bar length shows average speed relative to the fastest year.</small>
+      </details>`).join('')}
+    </div>`;
+  host.before(section);
+}
