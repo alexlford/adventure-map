@@ -459,8 +459,8 @@
       }
       if (mediaFor(record).length) document.body.classList.add('has-record-media');
 
-      document.title = `${record.name} | Alex Ford Adventures`;
-      const description = `${record.kind === 'adventure' ? typeForStory(record) : label} · ${record.location || 'Alex Ford Adventures'}${record.date ? ` · ${A.formatDate(record.date)}` : ''}`;
+      document.title = `${record.name} | Adventure Passport`;
+      const description = `${record.kind === 'adventure' ? typeForStory(record) : label} · ${record.location || 'Adventure Passport'}${record.date ? ` · ${A.formatDate(record.date)}` : ''}`;
       page.innerHTML = compose(ctx);
       A.refreshMeta(description);
 

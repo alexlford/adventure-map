@@ -10,7 +10,7 @@ body .site-header .brand {
 }
 
 body .site-header .brand::after {
-  content: "ADVENTURES";
+  content: "ADVENTURE PASSPORT";
   color: var(--muted);
   font-size: .58rem;
   font-weight: 800;
@@ -22,3 +22,12 @@ body .site-header .brand:hover::after,
 body .site-header .brand:focus-visible::after {
   color: var(--ink);
 }
+
+/* Links between the four Passports, added to each footer by shared.template.js. */
+.footer { flex-wrap: wrap; }
+.footer .passport-links { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
+.footer .passport-links > [data-passport], .footer .passport-links > .passport-label { margin: 0; }
+.footer .passport-links > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; }
+.footer .passport-links > a:hover { text-decoration: underline; }
+.footer .passport-links > [aria-current] { background: var(--ink); color: #fff; font-weight: 700; }
+.footer .passport-links > .passport-label { border: 0; padding: 0 6px 0 0; color: var(--muted); }
