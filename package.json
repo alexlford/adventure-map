@@ -51,6 +51,7 @@
     "build:publish": "npm run build:vendor && npm run build:shared && npm run build:public-records && npm run build:archive-health && npm run build:route-detail-index && npm run sync:route-status && npm run build:recurring-race-audit && npm run build:race-history && npm run build:activity-history && npm run build:static-site && npm run build:static-shell && npm run build:public-index",
     "report:archive-health": "node scripts/report-archive-health.mjs",
     "check:production": "node scripts/check-production.mjs",
+    "check:production-maps": "node scripts/check-production-maps.mjs",
     "scan:strava": "python3 scripts/scan_strava_export.py",
     "audit:strava-route-sources": "python3 scripts/audit_strava_route_sources.py",
     "audit:remaining-mtb-legacy-distance": "python3 scripts/audit_remaining_mtb_legacy_distance.py",

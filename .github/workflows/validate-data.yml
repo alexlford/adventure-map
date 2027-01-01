@@ -1,6 +1,7 @@
 name: Validate Adventures data
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:

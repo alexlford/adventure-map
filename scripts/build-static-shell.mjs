@@ -54,7 +54,8 @@ function renderActivitySubnav(active) {
 
 function metaContent(html, attribute, value) {
   const tag = html.match(new RegExp(`<meta\\b[^>]*${attribute}=["']${value}["'][^>]*>`, 'i'))?.[0] || '';
-  return decode(tag.match(/\bcontent=["']([^"']*)["']/i)?.[1] || '');
+  // Match the closing quote to the opening one: descriptions legitimately contain apostrophes.
+  return decode(tag.match(/\bcontent=(["'])([\s\S]*?)\1/i)?.[2] || '');
 }
 
 function ensureMetadata(html, canonical) {
