@@ -20,7 +20,10 @@ test('Master map exposes keyboard-operable geography and selected archive state'
   await expect(mapControl).toHaveAttribute('aria-keyshortcuts','Enter Space');
   await mapControl.focus();
   await mapControl.press('Enter');
-  await expect(page.locator('#map .leaflet-popup')).toBeVisible();
+  // Leaflet briefly retains outgoing popups during the fade transition.
+  const popup = page.locator('#map .leaflet-popup');
+  await expect(popup).toHaveCount(1);
+  await expect(popup).toBeVisible();
 });
 
 test('Chapter map markers can open their records by keyboard', async ({ page }) => {
