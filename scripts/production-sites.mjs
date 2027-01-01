@@ -64,5 +64,6 @@ export const sites = [
 export const maps = [
   { url: `${adventures}/map`, markers: '.leaflet-marker-icon, path.leaflet-interactive', leaflet: true },
   { url: 'https://sports.alexlford.com/venue-map.html', markers: '.venue-marker', leaflet: true },
+  { url: 'https://culture.alexlford.com/map.html', markers: '.leaflet-marker-icon', leaflet: true },
   { url: 'https://alexlford.github.io/life-map/', markers: '.marker' }
 ];
