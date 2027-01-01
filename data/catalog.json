@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "updatedOn": "2026-08-28",
+  "updatedOn": "2027-01-01",
   "description": "Canonical public-record resolver configuration for Alex Ford Adventures. Evidence-source inventory and precedence live in a dedicated evidence manifest and compile into one stable record layer before matches, tombstones and explicit overrides are applied. Official race-result fields remain authoritative when verified; Strava remains GPS evidence and fallback.",
   "evidenceManifest": "data/evidence-sources.json",
   "compiledRecordLayer": "data/catalog-layers/records.json",
@@ -8,6 +8,30 @@
   "relationshipLayer": "data/relationships.json",
   "removeIds": ["smr-stampede-50k-2022", "flying-pig-10k-2025", "skyline-chili-4-way-2025", "royal-gorge-groove-trail-2024", "bolderboulder-2026"],
   "overrides": {
+    "illinois-marathon-2015": {
+      "officialTime": "3:49:35",
+      "resultSource": "Alex Ford’s published marathon PR (personal record page)",
+      "resultUrl": "https://www.alexlford.com/about",
+      "note": "Marathon PR. Alex’s About page links this race and the 3:49:35 PR to the same retired certificate. The time comes from his personal page."
+    },
+    "kansas-city-marathon-2019": {
+      "officialTime": "4:03:48",
+      "resultSource": "Race Roster, Kansas City Marathon chip time, bib 1048",
+      "resultUrl": "https://results.raceroster.com/v3/events/yuzjzukc2h2evdca/race/369728?filter_search=1048",
+      "note": "Race Roster, Kansas City Marathon chip time, bib 1048. Finish time: 4:03:48."
+    },
+    "boulderthon-2024": {
+      "officialTime": "5:44:08",
+      "resultSource": "Boulderthon chip time, bib 22265",
+      "resultUrl": "https://results.laurelt.com/bld/results?pk=7928335",
+      "note": "Boulderthon chip time, bib 22265. Finish time: 5:44:08."
+    },
+    "flying-pig-marathon-2025": {
+      "officialTime": "5:06:24",
+      "resultSource": "Race Roster, Flying Pig Marathon, bib 5801",
+      "resultUrl": "https://results.raceroster.com/v3/events/dpbwq6n7s6a5eka7/race/227368/participant/phbb9jnp42zshrhr",
+      "note": "Race Roster, Flying Pig Marathon, bib 5801. Finish time: 5:06:24."
+    },
     "north-star-mountain": {
       "date": "2020-09-12",
       "stravaActivityId": "4312782595",
@@ -23,6 +47,10 @@
       "matchConfidence": "confirmed"
     },
     "chicago-marathon-virtual-2020": {
+      "officialTime": "5:42:26",
+      "resultSource": "Chicago Marathon Virtual Experience finisher certificate",
+      "resultUrl": "https://events.hakuapp.com/event_results/certificate.pdf?event_option=1869ff0ede74e9384c77&registration_number=31D6FA2BC724",
+      "note": "Chicago Marathon Virtual Experience finisher certificate. Finish time: 5:42:26.",
       "lat": 39.273109,
       "lon": -76.603236,
       "location": "Baltimore, Maryland",
