@@ -1,0 +1,30 @@
+name: Rebuild publication for PR 309
+on:
+  push:
+    branches: ['maintenance/build-marathon-pages-309']
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.repository == 'alexlford/adventure-map' && github.event.before == '2ceb9a5028d71561ba114e91b4711f1a2f2d1dc0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 2ceb9a5028d71561ba114e91b4711f1a2f2d1dc0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm ci && npm run build:publish
+      - name: Commit tracked publication output to PR branch only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -u
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Regenerate publication for five marathon results'
+          gh auth setup-git
+          git push origin HEAD:refs/heads/maintenance/marathon-results-origin-check
