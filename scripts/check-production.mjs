@@ -10,12 +10,16 @@ for (const pathname of paths) {
       signal: AbortSignal.timeout(15000),
       headers: { 'user-agent': 'alex-ford-adventures-production-smoke/1.0' }
     });
+    const finalUrl = new URL(response.url);
+    const finalPath = finalUrl.pathname.replace(/\/(?:index\.html)?$/, '') || '/';
+    const before = errors.length;
+    if (finalPath !== pathname) errors.push(`${pathname}: unexpected destination ${finalUrl.pathname}`);
     const contentType = response.headers.get('content-type') || '';
     const body = await response.text();
     if (!response.ok) errors.push(`${pathname}: HTTP ${response.status}`);
     if (!contentType.includes('text/html')) errors.push(`${pathname}: expected text/html, got ${contentType || '(missing)'}`);
-    if (!/<title>[\s\S]*?<\/title>/i.test(body)) errors.push(`${pathname}: response is missing an HTML title`);
-    console.log(`${response.ok ? 'OK' : 'FAIL'} ${pathname} -> ${response.status} ${response.url}`);
+    if (!/<title>\s*[^\s<][^<]*<\/title>/i.test(body)) errors.push(`${pathname}: response is missing an HTML title`);
+    console.log(`${errors.length === before ? 'OK' : 'FAIL'} ${pathname} -> ${response.status} ${response.url}`);
   } catch (error) {
     errors.push(`${pathname}: ${error.name}: ${error.message}`);
     console.error(`FAIL ${pathname}: ${error.message}`);
