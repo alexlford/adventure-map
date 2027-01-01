@@ -333,7 +333,7 @@
 
   function routeSection(ctx) {
     const { record, isSummit, compositeContext } = ctx;
-    return `<section class="detail-route-section"><h2>${record.kind === 'race' ? 'The course' : 'The route'}</h2><p id="routeMeta" class="card-meta"></p>${storyRouteKey(compositeContext)}<div id="detailMap" class="detail-map" aria-label="Map for ${A.esc(record.name)}"></div></section>`;
+    return `<section class="detail-route-section"><h2>${record.kind === 'race' ? 'The course' : 'The route'}</h2><p id="routeMeta" class="card-meta"></p>${storyRouteKey(compositeContext)}<div id="detailMap" class="detail-map" role="region" aria-label="Map for ${A.esc(record.name)}"></div></section>`;
   }
 
   function chronologySection(ctx) {

@@ -31,8 +31,9 @@ test('Master map record deep link survives enrichment in its matching layer', as
   await expect.poll(async () => Number(await page.locator('#routeCount').textContent() || 0)).toBeGreaterThan(baseRouteFeatures);
 
   await expect(item).toHaveAttribute('aria-pressed','true');
-  await expect(popup).toBeVisible();
+  // Wait for outgoing Leaflet popups before the strict visibility check.
   await expect(popup).toHaveCount(1);
+  await expect(popup).toBeVisible();
   await expect(popup).toContainText('Chicago Marathon');
   await expect.poll(() => new URL(page.url()).searchParams.get('record')).toBe(recordSlug);
   await page.waitForTimeout(650);
