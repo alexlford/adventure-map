@@ -50,6 +50,7 @@ export const sites = [
   },
   {
     origin: 'https://alexlford.github.io',
+    noindex: true,
     httpRedirect: false,
     pages: [{ ...section('/life-map/', 'Life Map', 'id="map"'), source: raw('life-map', 'index.html') }],
     files: []
