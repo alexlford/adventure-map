@@ -1203,7 +1203,7 @@
       "officialDistance": "Marathon",
       "officialDistanceKm": 42.195,
       "officialDistanceMi": 26.2,
-      "resultSource": "Flying Pig Marathon official event/challenge definition",
+      "resultSource": "Race Roster, Flying Pig Marathon, bib 5801",
       "matchConfidence": "high",
       "date": "2025-05-04",
       "stravaActivityId": "14377032125",
@@ -1219,6 +1219,9 @@
         "strava-14377032125"
       ],
       "matchSource": "Strava export",
+      "officialTime": "5:06:24",
+      "resultUrl": "https://results.raceroster.com/v3/events/dpbwq6n7s6a5eka7/race/227368/participant/phbb9jnp42zshrhr",
+      "note": "Race Roster, Flying Pig Marathon, bib 5801. Finish time: 5:06:24.",
       "slug": "2025-05-04-flying-pig-marathon",
       "recordClass": "race",
       "sport": "running",
@@ -1238,9 +1241,9 @@
         "precision": "gps-start"
       },
       "evidence": {
-        "source": "Flying Pig Marathon official event/challenge definition",
+        "source": "Race Roster, Flying Pig Marathon, bib 5801",
         "matchSource": "Strava export",
-        "resultSource": "Flying Pig Marathon official event/challenge definition",
+        "resultSource": "Race Roster, Flying Pig Marathon, bib 5801",
         "confidence": "high"
       },
       "routeInfo": {
@@ -1277,6 +1280,10 @@
       ],
       "matchSource": "Strava export",
       "matchConfidence": "high",
+      "officialTime": "5:44:08",
+      "resultSource": "Boulderthon chip time, bib 22265",
+      "resultUrl": "https://results.laurelt.com/bld/results?pk=7928335",
+      "note": "Boulderthon chip time, bib 22265. Finish time: 5:44:08.",
       "slug": "2024-09-29-boulderthon",
       "recordClass": "race",
       "sport": "running",
@@ -1296,9 +1303,9 @@
         "precision": "gps-start"
       },
       "evidence": {
-        "source": "Strava export",
+        "source": "Boulderthon chip time, bib 22265",
         "matchSource": "Strava export",
-        "resultSource": null,
+        "resultSource": "Boulderthon chip time, bib 22265",
         "confidence": "high"
       },
       "routeInfo": {
@@ -1469,6 +1476,10 @@
       "matchSource": "Strava export + user authorization to publish GPS route",
       "matchConfidence": "confirmed",
       "privacyNote": null,
+      "officialTime": "5:42:26",
+      "resultSource": "Chicago Marathon Virtual Experience finisher certificate",
+      "resultUrl": "https://events.hakuapp.com/event_results/certificate.pdf?event_option=1869ff0ede74e9384c77&registration_number=31D6FA2BC724",
+      "note": "Chicago Marathon Virtual Experience finisher certificate. Finish time: 5:42:26.",
       "slug": "2020-10-07-chicago-marathon-virtual",
       "recordClass": "race",
       "sport": "running",
@@ -1488,9 +1499,9 @@
         "precision": "gps-start"
       },
       "evidence": {
-        "source": "Strava export + user authorization to publish GPS route",
+        "source": "Chicago Marathon Virtual Experience finisher certificate",
         "matchSource": "Strava export + user authorization to publish GPS route",
-        "resultSource": null,
+        "resultSource": "Chicago Marathon Virtual Experience finisher certificate",
         "confidence": "confirmed"
       },
       "routeInfo": {
@@ -1527,6 +1538,10 @@
       ],
       "matchSource": "Strava export",
       "matchConfidence": "high",
+      "officialTime": "4:03:48",
+      "resultSource": "Race Roster, Kansas City Marathon chip time, bib 1048",
+      "resultUrl": "https://results.raceroster.com/v3/events/yuzjzukc2h2evdca/race/369728?filter_search=1048",
+      "note": "Race Roster, Kansas City Marathon chip time, bib 1048. Finish time: 4:03:48.",
       "slug": "2019-10-19-kansas-city-marathon",
       "recordClass": "race",
       "sport": "running",
@@ -1546,9 +1561,9 @@
         "precision": "gps-start"
       },
       "evidence": {
-        "source": "Strava export",
+        "source": "Race Roster, Kansas City Marathon chip time, bib 1048",
         "matchSource": "Strava export",
-        "resultSource": null,
+        "resultSource": "Race Roster, Kansas City Marathon chip time, bib 1048",
         "confidence": "high"
       },
       "routeInfo": {
@@ -1657,11 +1672,11 @@
       "stravaElapsedSeconds": 13672,
       "stravaMovingSeconds": 13529,
       "elevationGainM": 83.7,
-      "resultSource": "Christie Clinic Illinois Marathon official event archive + user I-Challenge medal",
-      "resultUrl": "https://illinoismarathon.com/resultscertificatesphotos/",
+      "resultSource": "Alex Ford’s published marathon PR (personal record page)",
+      "resultUrl": "https://www.alexlford.com/about",
       "matchSource": "Strava export",
       "matchConfidence": "high",
-      "note": "The Strava activity is an exact-date, explicitly named Illinois Marathon recording and its GPX starts at 40.094593,-88.23856 near Memorial Stadium. The organizer still links the 2015 results archive, but the legacy Xact interface is not exposing the individual row to the crawler. No official finish time is asserted here; the website's separate 3:49:35 marathon PR remains unassigned until an individual official result is recovered.",
+      "note": "Marathon PR. Alex’s About page links this race and the 3:49:35 PR to the same retired certificate. The time comes from his personal page.",
       "activityType": "Run",
       "distanceM": 42657.8,
       "distanceKm": 42.66,
@@ -1671,6 +1686,7 @@
       "routeFeatureIds": [
         "strava-641965920"
       ],
+      "officialTime": "3:49:35",
       "slug": "2015-04-25-illinois-marathon",
       "recordClass": "race",
       "sport": "running",
@@ -1690,9 +1706,9 @@
         "precision": "gps-start"
       },
       "evidence": {
-        "source": "Christie Clinic Illinois Marathon official event archive + user I-Challenge medal",
+        "source": "Alex Ford’s published marathon PR (personal record page)",
         "matchSource": "Strava export",
-        "resultSource": "Christie Clinic Illinois Marathon official event archive + user I-Challenge medal",
+        "resultSource": "Alex Ford’s published marathon PR (personal record page)",
         "confidence": "high"
       },
       "routeInfo": {

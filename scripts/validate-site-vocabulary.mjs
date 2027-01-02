@@ -44,10 +44,10 @@ for(const stale of ['<h3>Skiing</h3>','<h3>Nordic</h3>','>Explore MTB →<','>Ex
 }
 
 const chapterTitles={
-  'skiing.html':'<title>Alpine Skiing | Alex Ford Adventures</title>',
-  'nordic.html':'<title>Nordic Skiing | Alex Ford Adventures</title>',
-  'mountain-biking.html':'<title>Mountain Biking | Alex Ford Adventures</title>',
-  'adventures.html':'<title>Stories | Alex Ford Adventures</title>'
+  'skiing.html':'<title>Alpine Skiing | Adventure Passport</title>',
+  'nordic.html':'<title>Nordic Skiing | Adventure Passport</title>',
+  'mountain-biking.html':'<title>Mountain Biking | Adventure Passport</title>',
+  'adventures.html':'<title>Stories | Adventure Passport</title>'
 };
 for(const [file,title] of Object.entries(chapterTitles)){
   const html=await fs.readFile(file,'utf8');

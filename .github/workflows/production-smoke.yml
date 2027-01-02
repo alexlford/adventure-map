@@ -4,13 +4,22 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '23 13 * * *'
+  # Also check each release. GitHub does not fire workflow_run for its built-in Pages deployment.
+  push:
+    branches: [main]
 
 permissions:
   contents: read
+  deployments: read
+
+concurrency:
+  group: production-smoke
+  cancel-in-progress: false
 
 jobs:
   smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -18,5 +27,43 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - name: Check production routes
+          cache: npm
+      - name: Wait for the Pages deployment of this commit
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 40); do
+            ID="$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&sha=$GITHUB_SHA&per_page=1" --jq '.[0].id // empty')"
+            STATE=""
+            if [ -n "$ID" ]; then STATE="$(gh api "repos/$GITHUB_REPOSITORY/deployments/$ID/statuses?per_page=1" --jq '.[0].state // empty')"; fi
+            echo "Deployment ${ID:-not created}: ${STATE:-pending}"
+            case "$STATE" in
+              success) exit 0 ;;
+              # A newer push replaced this commit and will run its own check.
+              inactive) exit 0 ;;
+              failure|error) echo "::error title=Pages deployment failed::$GITHUB_SHA was not deployed"; exit 1 ;;
+            esac
+            sleep 15
+          done
+          echo "::error title=Pages deployment missing::$GITHUB_SHA was not deployed within 10 minutes"
+          exit 1
+      - name: Check DNS, certificates, routes, assets and deployed version
+        env:
+          # Pages and raw.githubusercontent.com cache for up to 10 minutes after a deployment.
+          FRESHNESS_WAIT_SECONDS: '660'
         run: node scripts/check-production.mjs
+      - name: Install browser
+        if: ${{ !cancelled() }}
+        run: npm ci --ignore-scripts && npx playwright install --with-deps chromium
+      - name: Check interactive maps
+        if: ${{ !cancelled() }}
+        run: node scripts/check-production-maps.mjs
+      - name: Warn before GitHub pauses this schedule
+        if: ${{ !cancelled() }}
+        run: |
+          DAYS=$(( ( $(date +%s) - $(git log -1 --format=%ct) ) / 86400 ))
+          echo "Last commit on main: $DAYS days ago. GitHub pauses schedules in public repositories after 60 days without activity." | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$DAYS" -ge 45 ]; then
+            echo "::warning title=Daily check will pause soon::No commits for $DAYS days. If it pauses, run: gh workflow enable production-smoke.yml -R $GITHUB_REPOSITORY"
+          fi

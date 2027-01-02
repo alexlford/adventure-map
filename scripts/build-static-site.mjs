@@ -44,7 +44,7 @@ for(const record of records){
   const when=record.date||record.year||'';
   const where=record.location||record.region||'';
   const description=[`${record.name} — ${type}`,where,when].filter(Boolean).join(' · ')+'.';
-  const title=`${record.name} | Alex Ford Adventures`;
+  const title=`${record.name} | Adventure Passport`;
   const out=withStaticHead(detail,{canonical,title,description});
   const dir=path.join('record',record.slug);
   await fs.mkdir(dir,{recursive:true});

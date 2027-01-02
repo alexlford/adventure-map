@@ -6,16 +6,16 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   const routes=[
     {key:'home',activeKey:'home',label:'Home',navLabel:'Home',navGroup:'primary',path:'/',source:'index.html',publication:'root',generated:false,sitemap:true,browserRewrite:true},
-    {key:'explore',activeKey:'activities',label:'Explore',navLabel:'Explore',navGroup:'primary',path:'/explore',source:'activities.html',publication:'generated-clean',generated:true,dir:'explore',sitemap:true,browserRewrite:true},
+    {key:'explore',activeKey:'activities',label:'Explore',navLabel:'Explore',navGroup:'primary',path:'/explore',canonicalPath:'/explore/',source:'activities.html',publication:'generated-clean',generated:true,dir:'explore',sitemap:true,browserRewrite:true},
     {key:'map',activeKey:'map',label:'Map',navLabel:'Map',navGroup:'primary',path:'/map',source:'map.html',publication:'generated-clean',generated:true,dir:'map',sitemap:true,browserRewrite:true},
-    {key:'stories',activeKey:'adventures',label:'Stories',navLabel:'Stories',navGroup:'primary',path:'/stories',source:'adventures.html',publication:'generated-clean',generated:true,dir:'stories',sitemap:true,browserRewrite:true},
+    {key:'stories',activeKey:'adventures',label:'Stories',navLabel:'Stories',navGroup:'primary',path:'/stories',canonicalPath:'/stories/',source:'adventures.html',publication:'generated-clean',generated:true,dir:'stories',sitemap:true,browserRewrite:true},
     {key:'timeline',activeKey:'timeline',label:'Timeline',navLabel:'Timeline',navGroup:'aux',path:'/timeline',source:'timeline.html',publication:'generated-clean',generated:true,dir:'timeline',sitemap:true,browserRewrite:true},
     {key:'races',activeKey:'races',label:'Races',navLabel:'Races',navGroup:'activity',path:'/races',source:'races.html',publication:'generated-clean',generated:true,dir:'races',sitemap:true,browserRewrite:true},
     {key:'summits',activeKey:'summits',label:'Summits',navLabel:'Summits',navGroup:'activity',path:'/summits',source:'summits.html',publication:'generated-clean',generated:true,dir:'summits',sitemap:true,browserRewrite:true},
     {key:'skiing',activeKey:'skiing',label:'Alpine Skiing',navLabel:'Alpine Skiing',navGroup:'activity',path:'/skiing',source:'skiing.html',publication:'generated-clean',generated:true,dir:'skiing',sitemap:true,browserRewrite:true},
     {key:'nordic',activeKey:'nordic',label:'Nordic Skiing',navLabel:'Nordic Skiing',navGroup:'activity',path:'/nordic',source:'nordic.html',publication:'generated-clean',generated:true,dir:'nordic',sitemap:true,browserRewrite:true},
-    {key:'mtb',activeKey:'mountain-biking',label:'Mountain Biking',navLabel:'Mountain Biking',navGroup:'activity',path:'/mtb',source:'mountain-biking.html',publication:'generated-clean',generated:true,dir:'mtb',sitemap:true,browserRewrite:true},
-    {key:'world-majors',activeKey:'world-majors',parentActiveKey:'races',label:'World Marathon Majors',navLabel:'World Marathon Majors',navGroup:null,path:'/world-majors',source:'world-majors/index.html',publication:'direct-clean',generated:false,dir:'world-majors',sitemap:true,browserRewrite:false}
+    {key:'mtb',activeKey:'mountain-biking',label:'Mountain Biking',navLabel:'Mountain Biking',navGroup:'activity',path:'/mtb',canonicalPath:'/mtb/',source:'mountain-biking.html',publication:'generated-clean',generated:true,dir:'mtb',sitemap:true,browserRewrite:true},
+    {key:'world-majors',activeKey:'world-majors',parentActiveKey:'races',label:'World Marathon Majors',navLabel:'World Marathon Majors',navGroup:null,path:'/world-majors',canonicalPath:'/world-majors/',source:'world-majors/index.html',publication:'direct-clean',generated:false,dir:'world-majors',sitemap:true,browserRewrite:false}
   ];
   return Object.freeze({schemaVersion:1,origin:'https://adventures.alexlford.com',routes:Object.freeze(routes.map(route=>Object.freeze(route)))});
 });
@@ -101,14 +101,14 @@ window.AdventureSite = (() => {
     document.body.classList.toggle('is-activity-chapter',activityKeys.has(active));
   }
   function ensureMeta(descriptionOverride=''){
-    const description=descriptionOverride||document.querySelector('meta[name="description"]')?.content||document.querySelector('.hero p')?.textContent?.trim()||'Alex Ford Adventures: races, mountains, alpine skiing, Nordic skiing, biking and the stories behind them.';
+    const description=descriptionOverride||document.querySelector('meta[name="description"]')?.content||document.querySelector('.hero p')?.textContent?.trim()||'Adventure Passport: races, mountains, alpine skiing, Nordic skiing, biking and the stories behind them.';
     const detail=/detail\.html$/.test(location.pathname);
     const canonicalUrl=`${location.origin}${location.pathname}${detail?location.search:''}`;
     const set=(selector,attrs)=>{let node=document.head.querySelector(selector);if(!node){node=document.createElement(attrs.tag||'meta');document.head.appendChild(node)}Object.entries(attrs).forEach(([k,v])=>{if(k!=='tag')node.setAttribute(k,v)})};
     set('meta[name="description"]',{name:'description',content:description});
     set('link[rel="canonical"]',{tag:'link',rel:'canonical',href:canonicalUrl});
     set('meta[name="theme-color"]',{name:'theme-color',content:'#f7f4ee'});
-    set('meta[property="og:site_name"]',{property:'og:site_name',content:'Alex Ford Adventures'});
+    set('meta[property="og:site_name"]',{property:'og:site_name',content:'Adventure Passport'});
     set('meta[property="og:title"]',{property:'og:title',content:document.title});
     set('meta[property="og:description"]',{property:'og:description',content:description});
     set('meta[property="og:type"]',{property:'og:type',content:'website'});
@@ -121,7 +121,11 @@ window.AdventureSite = (() => {
     const main=document.querySelector('main');if(main&&!main.id)main.id='main-content';
     if(main&&!document.querySelector('.skip-link')){const a=document.createElement('a');a.className='skip-link';a.href='#main-content';a.textContent='Skip to content';document.body.insertAdjacentElement('afterbegin',a)}
   }
-  function ensureBranding(){const footer=document.querySelector('.footer span:first-child');if(footer)footer.textContent='Alex Ford Adventures';}
+  function ensureBranding(){const footer=document.querySelector('.footer span:first-child');if(footer)footer.textContent='Adventure Passport';ensurePassports();}
+  function ensurePassports(){
+    const footer=document.querySelector('.footer');if(!footer||footer.querySelector('.passport-links'))return;
+    footer.insertAdjacentHTML('beforeend','<nav class="passport-links" aria-label="Passports"><span class="passport-label">Explore my Passports</span><a data-passport="work" href="https://work.alexlford.com">Work</a><a data-passport="culture" href="https://culture.alexlford.com">Culture</a><a data-passport="sports" href="https://sports.alexlford.com">Sports</a><span data-passport="adventures" aria-current="true">Adventure</span></nav>');
+  }
   function ensureSiblingChapter(active){
     if(active!=='nordic')return;
     const page=document.querySelector('.page');if(!page||page.querySelector('.chapter-sibling-link'))return;
@@ -135,7 +139,7 @@ window.AdventureSite = (() => {
     if(active==='activities'){
       document.querySelectorAll('.explore-chapter-grid .card').forEach(card=>{const heading=card.querySelector('h3');const value=card.querySelector('.card-value');if(heading?.textContent.trim()==='Skiing'){heading.textContent='Alpine Skiing';if(value)value.textContent='Explore Alpine Skiing →'}else if(heading?.textContent.trim()==='Nordic'){heading.textContent='Nordic Skiing';if(value)value.textContent='Explore Nordic Skiing →'}});
     } else if(active==='skiing'){
-      document.title='Alpine Skiing | Alex Ford Adventures';
+      document.title='Alpine Skiing | Adventure Passport';
       const eyebrow=hero?.querySelector('.eyebrow');if(eyebrow)eyebrow.textContent='Adventures · Alpine Skiing';
       const intro=hero?.querySelector('p:last-child');if(intro)intro.textContent='Alpine skiing lives here: a season-by-season record of resort days, runs, vertical, named trips and memorable objectives. Cross-country skiing stays in the Nordic Skiing chapter.';
       const dayLabel=document.querySelector('#days')?.nextElementSibling;if(dayLabel)dayLabel.textContent='recorded alpine days';

@@ -51,7 +51,7 @@
         "chicago-marathon-2021"
       ],
       "missingMemberIds": [],
-      "officialResultCount": 1,
+      "officialResultCount": 2,
       "routeCount": 2,
       "distanceHistory": [
         {
@@ -63,9 +63,7 @@
           "count": 1
         }
       ],
-      "resultRecoveryIds": [
-        "chicago-marathon-virtual-2020"
-      ],
+      "resultRecoveryIds": [],
       "routeRecoveryIds": []
     },
     {
@@ -606,11 +604,6 @@
       "type": "official-result",
       "seriesId": "bolderboulder-series-2022-2025",
       "recordId": "bolderboulder-2025"
-    },
-    {
-      "type": "official-result",
-      "seriesId": "chicago-marathon-series",
-      "recordId": "chicago-marathon-virtual-2020"
     },
     {
       "type": "official-result",

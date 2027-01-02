@@ -32,3 +32,7 @@ The generated documents include a root `<base>` so CSS, JavaScript, data, route,
 The site currently uses GitHub Pages' legacy root-source publishing mode. `.github/workflows/materialize-static-publishing.yml` is therefore intentionally scoped to the static-publishing development branch: it materializes and commits generated outputs so the PR and eventual merge contain the exact files Pages will serve. Normal CI rebuilds those artifacts and fails if the committed tree drifts from the generator.
 
 After this architecture is merged, future archive changes should run `npm run build:publish` before merge so new records receive their clean page and sitemap entry automatically.
+
+## Search engines
+
+The owner keeps all four Passports out of search engines. Every page carries `noindex, nofollow`, and `validate:static` and the production check require it. `robots.txt` must keep allowing crawling, because a search engine has to open a page to read the tag.

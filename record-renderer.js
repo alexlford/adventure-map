@@ -333,7 +333,7 @@
 
   function routeSection(ctx) {
     const { record, isSummit, compositeContext } = ctx;
-    return `<section class="detail-route-section"><h2>${record.kind === 'race' ? 'The course' : 'The route'}</h2><p id="routeMeta" class="card-meta"></p>${storyRouteKey(compositeContext)}<div id="detailMap" class="detail-map" aria-label="Map for ${A.esc(record.name)}"></div></section>`;
+    return `<section class="detail-route-section"><h2>${record.kind === 'race' ? 'The course' : 'The route'}</h2><p id="routeMeta" class="card-meta"></p>${storyRouteKey(compositeContext)}<div id="detailMap" class="detail-map" role="region" aria-label="Map for ${A.esc(record.name)}"></div></section>`;
   }
 
   function chronologySection(ctx) {
@@ -459,8 +459,8 @@
       }
       if (mediaFor(record).length) document.body.classList.add('has-record-media');
 
-      document.title = `${record.name} | Alex Ford Adventures`;
-      const description = `${record.kind === 'adventure' ? typeForStory(record) : label} · ${record.location || 'Alex Ford Adventures'}${record.date ? ` · ${A.formatDate(record.date)}` : ''}`;
+      document.title = `${record.name} | Adventure Passport`;
+      const description = `${record.kind === 'adventure' ? typeForStory(record) : label} · ${record.location || 'Adventure Passport'}${record.date ? ` · ${A.formatDate(record.date)}` : ''}`;
       page.innerHTML = compose(ctx);
       A.refreshMeta(description);
 

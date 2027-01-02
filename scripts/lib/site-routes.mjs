@@ -19,4 +19,6 @@ export const cleanRouteMap=new Map(siteRoutes.map(route=>[route.path,route.sourc
 export const routeByKey=new Map(siteRoutes.map(route=>[route.key,route]));
 export const routeByActiveKey=new Map(siteRoutes.map(route=>[route.activeKey||route.key,route]));
 export const navRoutes=group=>siteRoutes.filter(route=>route.navGroup===group);
-export const canonicalFor=route=>`${SITE_ORIGIN}${route.path==='/'?'/':route.path}`;
+// GitHub Pages redirects /x to /x/ when only x/index.html exists. Those routes declare canonicalPath
+// so the canonical URL and the sitemap name the address that answers 200 directly.
+export const canonicalFor=route=>`${SITE_ORIGIN}${route.canonicalPath||route.path}`;

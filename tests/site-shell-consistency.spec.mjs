@@ -30,7 +30,10 @@ for (const [path, label] of sections) {
     await expect(page.locator('main')).toHaveCount(1);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toBeVisible();
-    if (label !== 'Map') await expect(page.locator('footer')).toContainText('Alex Ford Adventures');
+    if (label !== 'Map') {
+      await expect(page.locator('footer')).toContainText('Adventure Passport');
+      await expect(page.getByRole('navigation', { name: 'Passports' }).locator('a')).toHaveCount(3);
+    }
 
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveCount(1);

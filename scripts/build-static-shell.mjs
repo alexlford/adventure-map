@@ -6,7 +6,7 @@ const primaryRoutes = navRoutes('primary');
 const activityRoutes = navRoutes('activity');
 const timelineRoute = siteRoutes.find(route => route.key === 'timeline');
 const activityKeys = new Set(activityRoutes.map(route => route.activeKey || route.key));
-const defaultDescription = 'Alex Ford Adventures: races, mountains, alpine skiing, Nordic skiing, biking and the stories behind them.';
+const defaultDescription = 'Adventure Passport: races, mountains, alpine skiing, Nordic skiing, biking and the stories behind them.';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
@@ -54,16 +54,18 @@ function renderActivitySubnav(active) {
 
 function metaContent(html, attribute, value) {
   const tag = html.match(new RegExp(`<meta\\b[^>]*${attribute}=["']${value}["'][^>]*>`, 'i'))?.[0] || '';
-  return decode(tag.match(/\bcontent=["']([^"']*)["']/i)?.[1] || '');
+  // Match the closing quote to the opening one: descriptions legitimately contain apostrophes.
+  return decode(tag.match(/\bcontent=(["'])([\s\S]*?)\1/i)?.[2] || '');
 }
 
 function ensureMetadata(html, canonical) {
-  const title = decode(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || 'Alex Ford Adventures');
+  const title = decode(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || 'Adventure Passport');
   const description = metaContent(html, 'name', 'description') || defaultDescription;
   let out = html;
   const remove = [
     /<link\s+rel=["']canonical["'][^>]*>\s*/gi,
     /<meta\s+name=["']description["'][^>]*>\s*/gi,
+    /<meta\s+name=["']robots["'][^>]*>\s*/gi,
     /<meta\s+property=["']og:site_name["'][^>]*>\s*/gi,
     /<meta\s+property=["']og:title["'][^>]*>\s*/gi,
     /<meta\s+property=["']og:description["'][^>]*>\s*/gi,
@@ -75,9 +77,11 @@ function ensureMetadata(html, canonical) {
   ];
   for (const pattern of remove) out = out.replace(pattern, '');
   const metadata = [
+    // The owner keeps all four Passports out of search engines.
+    '<meta name="robots" content="noindex, nofollow">',
     `<link rel="canonical" href="${esc(canonical)}">`,
     `<meta name="description" content="${esc(description)}">`,
-    '<meta property="og:site_name" content="Alex Ford Adventures">',
+    '<meta property="og:site_name" content="Adventure Passport">',
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(description)}">`,
     '<meta property="og:type" content="website">',
