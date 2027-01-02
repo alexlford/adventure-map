@@ -65,6 +65,7 @@ function ensureMetadata(html, canonical) {
   const remove = [
     /<link\s+rel=["']canonical["'][^>]*>\s*/gi,
     /<meta\s+name=["']description["'][^>]*>\s*/gi,
+    /<meta\s+name=["']robots["'][^>]*>\s*/gi,
     /<meta\s+property=["']og:site_name["'][^>]*>\s*/gi,
     /<meta\s+property=["']og:title["'][^>]*>\s*/gi,
     /<meta\s+property=["']og:description["'][^>]*>\s*/gi,
@@ -76,6 +77,8 @@ function ensureMetadata(html, canonical) {
   ];
   for (const pattern of remove) out = out.replace(pattern, '');
   const metadata = [
+    // The owner keeps all four Passports out of search engines.
+    '<meta name="robots" content="noindex, nofollow">',
     `<link rel="canonical" href="${esc(canonical)}">`,
     `<meta name="description" content="${esc(description)}">`,
     '<meta property="og:site_name" content="Adventure Passport">',

@@ -99,6 +99,7 @@ async function checkResource(site, item, isPage, assets) {
     if (isPage) {
       const title = body.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim() || '';
       if (!title.includes(item.title)) fail(url, `title containing "${item.title}"`, title || '(no title)', 'wrong page deployed');
+      if (site.noindex && !/<meta\s+name=["']robots["'][^>]*noindex/i.test(body)) fail(url, 'noindex robots tag', 'tag missing', 'a page was published without the tag that keeps it out of search engines');
       const base = new URL(body.match(/<base[^>]+href=["']([^"']+)/i)?.[1] || '.', response.url);
       const markup = body.replace(/<script(?![^>]*\bsrc=)[\s\S]*?<\/script>/gi, '');
       for (const [tag] of markup.matchAll(/<(?:script|link|img|iframe)\b[^>]*>/gi)) {

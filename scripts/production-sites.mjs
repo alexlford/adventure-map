@@ -1,5 +1,6 @@
 // Public sites watched by .github/workflows/production-smoke.yml.
 // `text` must appear in the served HTML. `source` is the file on main that the live page must equal.
+// `noindex` sites are kept out of search engines by the owner; every listed page must say so.
 const raw = (repo, file) => `https://raw.githubusercontent.com/alexlford/${repo}/main/${file}`;
 const adventures = 'https://adventures.alexlford.com';
 const section = (path, title, text) => ({ path, title, text });
@@ -7,6 +8,7 @@ const section = (path, title, text) => ({ path, title, text });
 export const sites = [
   {
     origin: adventures,
+    noindex: true,
     pages: [
       { ...section('/', 'Adventure Passport', 'reminisce'), source: raw('adventure-map', 'index.html') },
       section('/explore', 'Explore', 'Choose a chapter'),
@@ -29,17 +31,20 @@ export const sites = [
   },
   {
     origin: 'https://sports.alexlford.com',
+    noindex: true,
     pages: [{ ...section('/', 'Sports Passport', 'Passport'), source: raw('sports-passport', 'index.html') }, section('/venues/', 'Venue Profiles', 'venue'), section('/venue-map.html', 'Venue Map', 'id="map"')],
     files: [{ path: '/sitemap.xml', text: '<loc>' }, { path: '/robots.txt', text: 'Sitemap:' }]
   },
   {
     origin: 'https://work.alexlford.com',
+    noindex: true,
     pages: [{ ...section('/', 'Work Passport', 'radar and space systems'), source: raw('work-passport', 'index.html') }],
     files: []
   },
   {
     // Culture publishes only reviewed releases, so main is allowed to be ahead of the live site.
     origin: 'https://culture.alexlford.com',
+    noindex: true,
     pages: [section('/', 'Culture Passport', 'remembering'), section('/map.html', 'Culture Passport', 'id="main"')],
     files: []
   },
