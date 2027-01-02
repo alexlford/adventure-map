@@ -57,6 +57,17 @@ for(const record of records){
 const recordUrlCount=(sitemap.match(/<loc>https:\/\/adventures\.alexlford\.com\/record\//g)||[]).length;
 if(recordUrlCount!==records.length) errors.push(`sitemap has ${recordUrlCount} record URLs for ${records.length} records`);
 
+// The owner keeps this site out of search engines. Crawling stays allowed so engines can read the tag.
+const rootDocuments=(await fs.readdir('.')).filter(file=>file.endsWith('.html'));
+const routeDocuments=siteRoutes.filter(route=>route.dir).map(route=>path.join(route.dir,'index.html'));
+const recordDocuments=records.map(record=>path.join('record',record.slug,'index.html'));
+for(const file of new Set([...rootDocuments,...routeDocuments,...recordDocuments])){
+  const html=await fs.readFile(file,'utf8').catch(()=>'');
+  const robots=html.match(/<meta\s+name=["']robots["'][^>]*>/gi)||[];
+  if(robots.length!==1||!robots[0].includes('noindex')) errors.push(`${file} must have exactly one noindex robots tag`);
+}
+if(/^\s*Disallow:\s*\S/im.test(await fs.readFile('robots.txt','utf8'))) errors.push('robots.txt must allow crawling so search engines can read noindex');
+
 const notFound=await fs.readFile('404.html','utf8');
 if(/location\.(replace|assign)|detail\.html\?record=|clean\.match\(\/\^record/.test(notFound)) errors.push('404.html still acts as the primary clean-route resolver');
 
